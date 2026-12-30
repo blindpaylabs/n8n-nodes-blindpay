@@ -14,6 +14,8 @@ In n8n, open **Settings > Community Nodes**, select **Install** and enter `@blin
 2. Create an API key in the **API Keys** tab.
 3. In n8n, add a **BlindPay API** credential with the API key and the instance ID (`in_...`).
 
+A key for a **production** instance only works from the IP addresses you list when you create it. Add the public IP address of your n8n server, or the [n8n Cloud IP addresses](https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/find-your-ip-addresses).
+
 The key decides what n8n may do. A read-only key is enough for the Get operations. The trigger needs a key that can manage webhooks.
 
 ## Operations
