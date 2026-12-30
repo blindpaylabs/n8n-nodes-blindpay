@@ -1,0 +1,18 @@
+{
+	"node": "@blindpay/n8n-nodes-blindpay.blindPay",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/blindpaylabs/n8n-nodes-blindpay#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://blindpay.com/docs"
+			}
+		]
+	}
+}
