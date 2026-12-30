@@ -1,0 +1,33 @@
+# Publishes to npm when a version tag such as 0.1.0 is pushed.
+#
+# n8n only accepts community nodes that a GitHub Action published with a
+# provenance statement. Auth is npm trusted publishing (OIDC). npm can only set
+# that up for a package that exists, so the first release needs an NPM_TOKEN
+# secret. Delete the secret after the trusted publisher is configured.
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # `release` lints, builds and publishes with provenance.
+      - name: Release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm run release
